@@ -1,9 +1,10 @@
 import "./App.css";
+import SelectorCard from "./components/selector-card";
 
 function App() {
 	return (
-		<main className="h-screen flex items-center justify-center">
-			<div className="max-w-[370px] max-h-80 rounded-md shadow border bg-red-600"></div>
+		<main className="h-screen flex items-center justify-center font-montserrat">
+			<SelectorCard />
 		</main>
 	);
 }

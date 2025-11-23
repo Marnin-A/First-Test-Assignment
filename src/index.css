@@ -1,6 +1,325 @@
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap");
 @import "tailwindcss";
-* {
-	margin: 0;
-	padding: 0;
-	box-sizing: border-box;
+
+/* Tailwind Style Config */
+@theme inline {
+	/* Font */
+	--font-montserrat: "Montserrat", sans-serif;
+
+	/* Custom Colors */
+	--color-main-color-black: #1f2128;
+	--color-website-color-orange: #ffce22;
+	--color-light-website-color-orange: #ffd84d;
+	--color-borders-gray-main: #cdcdcd;
+	--color-borders-gray-secondary: #bdbdbd;
+	--color-borders-gray-tertiary: #e3e3e3;
+	--color-primary-blue: #2469f6;
+	--color-primary-blue-press: #d7e4ff;
+
+	/* Colors */
+	--color-destructive: #cc1d14;
+	--color-destructive-foreground: #fef2f1;
+	--color-background: var(--background);
+	--color-foreground: var(--foreground);
+	--color-warning: var(--warning);
+	--color-warning-foreground: var(--warning-foreground);
+	--color-success: var(--success);
+	--color-success-foreground: var(--success-foreground);
+	--color-info: var(--info);
+	--color-info-foreground: var(--info-foreground);
+	--color-sidebar-ring: var(--sidebar-ring);
+	--color-sidebar-border: var(--sidebar-border);
+	--color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+	--color-sidebar-accent: var(--sidebar-accent);
+	--color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+	--color-sidebar-primary: var(--sidebar-primary);
+	--color-sidebar-foreground: var(--sidebar-foreground);
+	--color-sidebar: var(--sidebar);
+	--color-chart-5: var(--chart-5);
+	--color-chart-4: var(--chart-4);
+	--color-chart-3: var(--chart-3);
+	--color-chart-2: var(--chart-2);
+	--color-chart-1: var(--chart-1);
+	--color-ring: var(--ring);
+	--color-input: var(--input);
+	--color-border: var(--border);
+	--color-destructive: var(--destructive);
+	--color-accent-foreground: var(--accent-foreground);
+	--color-accent: var(--accent);
+	--color-muted-foreground: var(--muted-foreground);
+	--color-muted: var(--muted);
+	--color-warning: var(--warning);
+	--color-warning-foreground: var(--warning-foreground);
+	--color-success: var(--success);
+	--color-success-foreground: var(--success-foreground);
+	--color-info: var(--info);
+	--color-info-foreground: var(--info-foreground);
+	--color-secondary-foreground: var(--secondary-foreground);
+	--color-secondary: var(--secondary);
+	--color-primary-foreground: var(--primary-foreground);
+	--color-primary: var(--primary);
+	--color-popover-foreground: var(--popover-foreground);
+	--color-popover: var(--popover);
+	--color-card-foreground: var(--card-foreground);
+	--color-card: var(--card);
+	/* Spacing */
+	--spacing-4-5: 1.125rem;
+	/* Typography */
+	--font-size-xxs: 0.625rem;
+	--radius-sm: calc(var(--radius) - 4px);
+	--radius-md: calc(var(--radius) - 2px);
+	--radius-lg: var(--radius);
+	--radius-xl: calc(var(--radius) + 4px);
+	--radius-2-5xl: calc(var(--radius) + 16px);
+	--radius-3-5xl: calc(var(--radius) + 24px);
+}
+
+@theme {
+	@keyframes shimmer {
+		0% {
+			backgroundposition: "200% 0";
+		}
+		100% {
+			backgroundposition: "-200% 0";
+		}
+	}
+}
+
+@layer base {
+	:root {
+		/* Light theme using new color palette */
+		--background: #ffff; /* Light blue-tinted white */
+		--foreground: #050505; /* black */
+
+		--warning: #fbec8a;
+		--warning-foreground: #050505;
+		--success: #28a745;
+		--success-foreground: #ffffff;
+		--info: #007bff;
+		--info-foreground: #ffffff;
+
+		--muted: #e6f3ff; /* Light blue muted */
+		--muted-foreground: #0d2c54; /* berkeley-blue */
+
+		--popover: #ffffff; /* pure white */
+		--popover-foreground: #050505; /* black */
+
+		--card: #ffffff; /* pure white */
+		--card-foreground: #050505; /* black */
+
+		--border: #0d2c54; /* non-photo-blue */
+		--input: #c7d1da; /* light background */
+
+		--primary: #0d2c54; /* berkeley-blue */
+		--primary-foreground: #ffffff; /* white */
+
+		--secondary: #b8f3ff; /* non-photo-blue */
+		--secondary-foreground: #050505; /* black */
+
+		--accent: #0f7173; /* caribbean-current */
+		--accent-foreground: #050505; /* black */
+
+		--destructive: 3 82% 44%;
+		--destructive-foreground: 6 81% 97%;
+
+		--ring: #0d2c54; /* caribbean-current */
+
+		--radius: 0.5rem;
+
+		--chart-1: #0d2c54; /* berkeley-blue */
+		--chart-2: #b8f3ff; /* non-photo-blue */
+		--chart-3: #0f7173; /* caribbean-current */
+		--chart-4: #cbb3bf; /* thistle */
+		--chart-5: #050505; /* black */
+
+		--sidebar: #0d2c54; /* light background */
+		--sidebar-foreground: #ffffff; /* black */
+		--sidebar-primary: #0d2c54; /* berkeley-blue */
+		--sidebar-primary-foreground: #ffffff; /* white */
+		--sidebar-accent: #e6f3ff; /* light muted */
+		--sidebar-accent-foreground: #0d2c54; /* berkeley-blue */
+		--sidebar-border: #b8f3ff; /* non-photo-blue */
+		--sidebar-ring: #0d2c54; /* berkeley-blue */
+	}
+
+	.dark {
+		/* Dark theme using new color palette */
+		--background: #0d2c54; /* berkeley-blue */
+		--foreground: #f0f8ff; /* very light blue */
+
+		--warning: #fbec8a;
+		--warning-foreground: #050505;
+		--success: #04802e;
+		--success-foreground: #ffffff;
+		--info: #007bff;
+		--info-foreground: #ffffff;
+
+		--muted: #1a3f6b; /* darker berkeley-blue */
+		--muted-foreground: #b8f3ff; /* non-photo-blue */
+
+		--popover: #0d2c54; /* berkeley-blue */
+		--popover-foreground: #f0f8ff; /* very light blue */
+
+		--card: #1a3f6b; /* darker berkeley-blue */
+		--card-foreground: #f0f8ff; /* very light blue */
+
+		--border: #2a4f7a; /* medium berkeley-blue */
+		--input: #1a3f6b; /* darker berkeley-blue */
+
+		--primary: #1a3f6b; /* lighter berkeley-blue */
+		--primary-foreground: #f0f8ff; /* very light blue */
+
+		--secondary: #6bc4d4; /* lighter non-photo-blue */
+		--secondary-foreground: #0d2c54; /* berkeley-blue */
+
+		--accent: #4a9ba8; /* lighter caribbean-current */
+		--accent-foreground: #0d2c54; /* berkeley-blue */
+
+		--destructive: #4a9ba8; /* lighter caribbean-current */
+		--destructive-foreground: #0d2c54; /* berkeley-blue */
+
+		--ring: #4a9ba8; /* lighter caribbean-current */
+
+		--chart-1: #1a3f6b; /* lighter berkeley-blue */
+		--chart-2: #6bc4d4; /* lighter non-photo-blue */
+		--chart-3: #4a9ba8; /* lighter caribbean-current */
+		--chart-4: #d4c4c8; /* lighter thistle */
+		--chart-5: #0d2c54; /* berkeley-blue */
+
+		--sidebar: #0d2c54; /* berkeley-blue */
+		--sidebar-foreground: #f0f8ff; /* very light blue */
+		--sidebar-primary: #1a3f6b; /* lighter berkeley-blue */
+		--sidebar-primary-foreground: #f0f8ff; /* very light blue */
+		--sidebar-accent: #1a3f6b; /* darker berkeley-blue */
+		--sidebar-accent-foreground: #b8f3ff; /* non-photo-blue */
+		--sidebar-border: #2a4f7a; /* medium berkeley-blue */
+		--sidebar-ring: #1a3f6b; /* lighter berkeley-blue */
+	}
+
+	* {
+		@apply border-border;
+	}
+
+	body {
+		@apply bg-background text-foreground;
+		font-feature-settings: "rlig" 1, "calt" 1;
+	}
+
+	input[type="date"] {
+		appearance: none;
+		-moz-appearance: textfield;
+		background-color: inherit;
+	}
+
+	input[type="date"]::-webkit-inner-spin-button,
+	input[type="date"]::-webkit-calendar-picker-indicator,
+	input[type="date"]::-webkit-clear-button {
+		display: none;
+	}
+
+	/* Typography hierarchy from Design.json */
+	h1 {
+		font-family: var(--font-primary); /* Playfair Display */
+		font-size: 4.5rem;
+		font-weight: 400;
+		line-height: 1.1;
+		letter-spacing: 0.02em;
+	}
+
+	h2 {
+		font-family: var(--font-primary); /* Playfair Display */
+		font-size: 2.5rem;
+		font-weight: 400;
+		line-height: 1.2;
+	}
+
+	h3,
+	h4,
+	h5,
+	h6 {
+		font-family: var(--font-primary); /* Playfair Display */
+		font-weight: 400;
+	}
+
+	p,
+	span,
+	a,
+	li,
+	button,
+	input,
+	textarea {
+		font-family: var(--font-secondary); /* Lato */
+		font-size: 1rem;
+		font-weight: 300;
+		line-height: 1.6;
+	}
+
+	.link-button {
+		@apply flex items-center font-medium w-full;
+	}
+
+	/* Navigation typography */
+	nav a,
+	.nav-link {
+		font-family: var(--font-secondary); /* Lato */
+		font-size: 0.875rem;
+		font-weight: 400;
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
+	}
+}
+
+.montserrat-100 {
+	font-family: "Montserrat", sans-serif;
+	font-optical-sizing: auto;
+	font-weight: 100;
+	font-style: normal;
+}
+.montserrat-200 {
+	font-family: "Montserrat", sans-serif;
+	font-optical-sizing: auto;
+	font-weight: 200;
+	font-style: normal;
+}
+.montserrat-300 {
+	font-family: "Montserrat", sans-serif;
+	font-optical-sizing: auto;
+	font-weight: 300;
+	font-style: normal;
+}
+.montserrat-400 {
+	font-family: "Montserrat", sans-serif;
+	font-optical-sizing: auto;
+	font-weight: 400;
+	font-style: normal;
+}
+.montserrat-500 {
+	font-family: "Montserrat", sans-serif;
+	font-optical-sizing: auto;
+	font-weight: 500;
+	font-style: normal;
+}
+.montserrat-600 {
+	font-family: "Montserrat", sans-serif;
+	font-optical-sizing: auto;
+	font-weight: 600;
+	font-style: normal;
+}
+.montserrat-700 {
+	font-family: "Montserrat", sans-serif;
+	font-optical-sizing: auto;
+	font-weight: 700;
+	font-style: normal;
+}
+.montserrat-800 {
+	font-family: "Montserrat", sans-serif;
+	font-optical-sizing: auto;
+	font-weight: 800;
+	font-style: normal;
+}
+.montserrat-900 {
+	font-family: "Montserrat", sans-serif;
+	font-optical-sizing: auto;
+	font-weight: 900;
+	font-style: normal;
 }
