@@ -29,7 +29,7 @@ export default function SelectorCard() {
 	};
 
 	return (
-		<div className="min-w-[370px] min-h-80 rounded-md shadow-2xl flex flex-col pt-5.5 pb-2.5 bg-white">
+		<div className="min-w-[370px] min-h-80 rounded-md shadow-[0_0_10px_rgba(0,0,0,0.15)] flex flex-col pt-2.5 pb-2.5 bg-white">
 			<SelectorButton
 				key={"all"}
 				id={"all"}
@@ -51,7 +51,7 @@ export default function SelectorCard() {
 				))}
 			</div>
 			<div className="w-full px-[15px]">
-				<div className="my-2.5 w-full bg-borders-gray-main h-px" />
+				<div className="mt-1 mb-2.5 w-full bg-borders-gray-main h-px" />
 			</div>
 			<DoneButton onClick={() => {}} />
 		</div>

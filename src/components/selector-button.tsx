@@ -18,7 +18,7 @@ export default function SelectorButton({
 
 	return (
 		<button
-			className="w-full h-max flex justify-between text-main-color-black px-[15px] text-sm font-normal py-[11.5px] group"
+			className="w-full h-max flex justify-between text-main-color-black px-[15px] text-sm font-normal py-[9.5px] group"
 			role="button"
 			onClick={() => {
 				if (onChange) onChange(id);
