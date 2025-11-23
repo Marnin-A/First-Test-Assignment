@@ -3,9 +3,9 @@ import React from "react";
 
 type PageButtonProps = {
 	onChange: (id: string) => void;
-	isSelected?: boolean;
+	isSelected: boolean;
 	id: string;
-	inHistory?: boolean;
+	inHistory: boolean;
 };
 
 export default function SelectorButton({
@@ -21,7 +21,7 @@ export default function SelectorButton({
 			className="w-full h-max flex justify-between text-main-color-black px-[15px] text-sm font-normal py-[9.5px] group"
 			role="button"
 			onClick={() => {
-				if (onChange) onChange(id);
+				onChange(id);
 				if (isSelected) setIsClicked(false);
 			}}
 			onMouseLeave={() => {
@@ -40,7 +40,7 @@ export default function SelectorButton({
 					checked={isSelected}
 					onChange={(e) => {
 						e.stopPropagation();
-						if (onChange) onChange(id);
+						onChange(id);
 					}}
 					onClick={() => setIsClicked(false)}
 				/>
