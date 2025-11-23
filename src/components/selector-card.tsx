@@ -1,5 +1,6 @@
 import React, { useCallback, useMemo } from "react";
 import DoneButton from "./done-button";
+import SelectionModal from "./selection-modal";
 import SelectorButton from "./selector-button";
 
 export default function SelectorCard() {
@@ -9,6 +10,7 @@ export default function SelectorCard() {
 	const [selectedPages, setSelectedPages] = React.useState<Set<string>>(
 		new Set()
 	);
+	const [showModal, setShowModal] = React.useState(false);
 
 	const allIds = useMemo(() => ["1", "2", "3", "4", "5"], []);
 
@@ -43,8 +45,16 @@ export default function SelectorCard() {
 		[selectedHistory, areAllPagesSelected, allIds]
 	);
 
+	const handleDoneClick = () => {
+		setShowModal(true);
+		setTimeout(() => {
+			setShowModal(false);
+		}, 3000);
+	};
+
 	return (
-		<div className="min-w-[370px] min-h-80 rounded-md shadow-[0_0_10px_rgba(0,0,0,0.15)] flex flex-col pt-2.5 pb-2.5 bg-white">
+		<div className="min-w-[370px] min-h-80 rounded-md shadow-[0_0_10px_rgba(0,0,0,0.15)] flex flex-col pt-2.5 pb-2.5 bg-white relative">
+			<SelectionModal isOpen={showModal} selectedPages={selectedPages} />
 			<SelectorButton
 				key={"all"}
 				id={"all"}
@@ -69,7 +79,7 @@ export default function SelectorCard() {
 			<div className="w-full px-[15px]">
 				<div className="mt-1 mb-2.5 w-full bg-borders-gray-main h-px" />
 			</div>
-			<DoneButton onClick={() => {}} />
+			<DoneButton onClick={handleDoneClick} />
 		</div>
 	);
 }
